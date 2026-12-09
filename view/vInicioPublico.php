@@ -1,7 +1,6 @@
-<?php
-
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
+<form action="indexLoginLogoff.php" method="post">           
+    <button type="submit" name="login" id="login" value="login">Iniciar Sesión</button>
+    <button type="submit" name="registro" id="registro" value="registro">Registro</button>
+</form>
+<img src="./webroot/images/imagen_app.png" alt="Imagen">
 
