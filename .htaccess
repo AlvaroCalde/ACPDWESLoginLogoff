@@ -1,4 +1,4 @@
-DirectoryIndex indexProyectoLoginLogoffTema5.php
+DirectoryIndex indexLoginLogoff.php
 Options -Indexes
 
 ErrorDocument 404 /error/error.html
