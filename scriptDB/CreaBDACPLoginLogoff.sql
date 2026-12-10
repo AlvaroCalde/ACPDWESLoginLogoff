@@ -1,7 +1,7 @@
 
 
-CREATE DATABASE IF NOT EXISTS DBACPDWESProyectoLoginLogoffTema5;
-USE DBACPDWESProyectoLoginLogoffTema5;
+CREATE DATABASE IF NOT EXISTS DBACPDWESLoginLogoff;
+USE DBACPDWESLoginLogoff;
 
 CREATE TABLE IF NOT EXISTS T02_Departamento (
     T02_CodDepartamento CHAR(3) NOT NULL,
@@ -22,5 +22,5 @@ CREATE TABLE IF NOT EXISTS T01_Usuario (
     CHECK (CHAR_LENGTH(T01_CodUsuario) BETWEEN 4 AND 8)
 );
 
-CREATE USER 'userACPDWESProyectoLoginLogoffTema5'@'%' IDENTIFIED BY 'paso';
-GRANT ALL ON DBACPDWESProyectoLoginLogoffTema5.* to 'userACPDWESProyectoLoginLogoffTema5'@'%';
+CREATE USER 'userACPDWESLoginLogoff'@'%' IDENTIFIED BY 'paso';
+GRANT ALL ON DBACPDWESLoginLogoff.* to 'userACPDWESLoginLogoff'@'%';

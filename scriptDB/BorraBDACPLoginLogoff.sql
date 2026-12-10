@@ -1,4 +1,4 @@
 
-USE DBACPDWESProyectoLoginLogoffTema5;
-DROP USER IF EXISTS 'userACPDWESProyectoLoginLogoffTema5'@'%';
-DROP DATABASE IF EXISTS DBACPDWESProyectoLoginLogoffTema5;
+USE DBACPDWESLoginLogoff;
+DROP USER IF EXISTS 'userACPDWESLoginLogoff'@'%';
+DROP DATABASE IF EXISTS DBACPDWESLoginLogoff;

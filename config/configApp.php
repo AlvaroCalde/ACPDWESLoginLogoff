@@ -3,7 +3,7 @@ $controladores = [
     'inicioPublico' => 'controller/cInicioPublico.php',
     'login'         => 'controller/cLogin.php',
     'registro'      => 'controller/cRegistro.php',
-    // resto de controladores...
+    // resto de controladores
 ];
 
 $vistas = [
@@ -11,6 +11,6 @@ $vistas = [
     'inicioPublico' => 'view/vInicioPublico.php',
     'login'         => 'view/vLogin.php',
     'registro'      => 'view/vRegistro.php',
-    // resto de vistas...
+    // resto de vistas
 ];
 
