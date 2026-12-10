@@ -1,11 +1,10 @@
 <?php
 /*
  * @author: Álvaro Calderón Pérez
- * @since: 11/11/2026
- * Punto de entrada (Front Controller) del proyecto Login/Logoff.
+ * @since: 09/12/2026
+ * Punto de entrada del proyecto Login/Logoff.
  */
 require_once './config/configApp.php';
-require_once './config/configDBPDO.php';
 
 session_start();
 

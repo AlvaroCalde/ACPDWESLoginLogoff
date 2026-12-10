@@ -1,6 +1,6 @@
 
 
-USE DBACPDWESProyectoLoginLogoffTema5;
+USE DBACPDWESLoginLogoff;
 
 INSERT INTO T02_Departamento 
 (T02_CodDepartamento, T02_DescDepartamento, T02_FechaCreacionDepartamento, T02_VolumenDeNegocio, T02_FechaBajaDepartamento) 
