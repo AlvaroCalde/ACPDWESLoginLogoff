@@ -1,16 +1,23 @@
 <?php
-$controladores = [
+require_once './core/231018libreriaValidacion.php';
+require_once './model/DBPDO.php';
+require_once './model/Usuario.php';
+require_once './model/UsuarioPDO.php';
+
+$aControladores = [
     'inicioPublico' => 'controller/cInicioPublico.php',
     'login'         => 'controller/cLogin.php',
     'registro'      => 'controller/cRegistro.php',
-    // resto de controladores
+    'inicioPrivado' => 'controller/cInicioPrivado.php',
+    'error'         => 'controller/cError.php'
 ];
 
-$vistas = [
+$aVistas = [
     'layout'        => 'view/Layout.php',
     'inicioPublico' => 'view/vInicioPublico.php',
     'login'         => 'view/vLogin.php',
     'registro'      => 'view/vRegistro.php',
-    // resto de vistas
+    'inicioPrivado' => 'view/vInicioPrivado.php',
+    'error'         => 'view/vError.php'
 ];
 

@@ -10,8 +10,8 @@
 </head>
 <body>
     <nav>
-        <img src="./webroot/images/logo.png" alt="logo">
-        <h2><?php echo ($_SESSION['paginaEnCurso'] === 'inicioPublico') ? 'Inicio público' : ucfirst($_SESSION['paginaEnCurso']); ?></h2>
+        <img src="./webroot/images/logo.png" alt="logo">                                                                                          
+        <h2><?php echo ($_SESSION['paginaEnCurso'] === 'inicioPublico') ? 'Inicio público' : ucfirst($_SESSION['paginaEnCurso']);//convierte en mayúscula la primera letra del texto guardado en la variable?></h2>
         
         <?php if ($_SESSION['paginaEnCurso'] === 'inicioPublico'): ?>
             <form class="lenguaje" action="indexLoginLogoff.php" method="post">
