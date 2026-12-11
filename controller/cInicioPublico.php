@@ -5,6 +5,9 @@
  * Controlador de la página de inicio público.
  */
 
+// Idiomas disponibles
+$aIdiomas = ['ES', 'EN', 'PT'];
+
 // Si se pulsa el botón de login, cambiamos la página en curso y recargamos el index
 if (isset($_REQUEST['login'])) {
     $_SESSION['paginaAnterior'] = $_SESSION['paginaEnCurso'];
@@ -21,9 +24,6 @@ if (isset($_REQUEST['registro'])) {
     exit;
 }
 
-// Idiomas disponibles
-$aIdiomas = ['ES', 'EN', 'PT'];
-
 // Si el usuario pulsa una bandera, guardamos el idioma en la cookie durante una semana
 if (isset($_REQUEST['lenguaje']) && in_array($_REQUEST['lenguaje'], $aIdiomas)) {
     setcookie('idioma', $_REQUEST['lenguaje'], time() + 60 * 60 * 24 * 7, '/');
@@ -35,5 +35,5 @@ if (isset($_REQUEST['lenguaje']) && in_array($_REQUEST['lenguaje'], $aIdiomas)) 
 $idiomaActual = $_COOKIE['idioma'] ?? 'ES';
 
 // Cargamos el layout principal
-require_once $vistas['layout'];
+require_once $aVistas['layout'];
 
