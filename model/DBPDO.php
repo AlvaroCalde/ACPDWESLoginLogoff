@@ -5,6 +5,7 @@ class DBPDO {
     public static function ejecutarConsulta($sentenciaSQL, $parametros = null) {
         try {
             $miDB = new PDO(DSN, USERNAME, PASSWORD);
+            $miDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $consultaPreparada = $miDB->prepare($sentenciaSQL);
             $consultaPreparada->execute($parametros);
@@ -26,4 +27,3 @@ class DBPDO {
         }
     }
 }
-

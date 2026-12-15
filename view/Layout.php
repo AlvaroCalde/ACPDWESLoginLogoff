@@ -7,6 +7,13 @@
     <meta name="author" content="Álvaro Calderón Pérez">
     <title>Login/Logoff Álvaro Calderón Pérez</title>
     <link rel="stylesheet" href="./webroot/css/estilos.css">
+    <!<!-- si la página en la que estoy es el login aplico unos estilos en específico -->
+    <?php if ($_SESSION['paginaEnCurso'] === 'login'): ?>
+        <link rel="stylesheet" href="./webroot/css/estilosLog.css">
+    <?php endif; ?>
+        <?php if ($_SESSION['paginaEnCurso'] === 'inicioPrivado'): ?>
+        <link rel="stylesheet" href="./webroot/css/estilosPriv.css">
+    <?php endif; ?>
 </head>
 <body>
     <nav>
@@ -31,7 +38,7 @@
     </nav>
 
     <main>
-        <?php require_once $vistas[$_SESSION['paginaEnCurso']]; ?>
+        <?php require_once $aVistas[$_SESSION['paginaEnCurso']]; ?>
     </main>
 
     <footer>

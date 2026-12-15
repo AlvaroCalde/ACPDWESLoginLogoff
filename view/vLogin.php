@@ -1,32 +1,17 @@
-<form action="indexLoginLogoff.php" method="post">
-    <fieldset>
-        <legend>Iniciar Sesión</legend>
-
-        <div>
-            <label for="codUsuario">Usuario:</label>
-            <input type="text" name="codUsuario" id="codUsuario" value="<?php echo htmlspecialchars($_REQUEST['codUsuario'] ?? ''); ?>">
-            <?php if (!empty($aErrores['codUsuario'])): ?>
-                <span class="error"><?php echo $aErrores['codUsuario']; ?></span>
-            <?php endif; ?>
-        </div>
-
-        <div>
-            <label for="password">Contraseña:</label>
-            <input type="password" name="password" id="password">
-            <?php if (!empty($aErrores['password'])): ?>
-                <span class="error"><?php echo $aErrores['password']; ?></span>
-            <?php endif; ?>
-        </div>
-
-        <div>
-            <button type="submit" name="entrar" value="entrar">Entrar</button>
-            <button type="submit" name="cancelar" value="cancelar">Cancelar</button>
-        </div>
-
-        <div>
-            <p>¿Aún no tienes cuenta?</p>
-            <button type="submit" name="registro" value="registro">Registrarse</button>
-        </div>
-    </fieldset>
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post" novalidate>
+                
+    <label for="usuario">Usuario:</label>
+    <input type="text" name="usuario" id="usuario" value="<?php echo !empty($_REQUEST["usuario"]) ? htmlspecialchars($_REQUEST["usuario"]): '' ?>"/>
+    <?php echo !empty($aError["usuario"]) ? "<span style='color:red;'>" . $aError['usuario'] . "</span>": '' ?>
+    <br/><br/>
+    
+    <label for="contrasena">Contraseña:</label>
+    <input type="password" name="contrasena" id="contrasena" value="<?php echo !empty($_REQUEST["contrasena"]) ? htmlspecialchars($_REQUEST["contrasena"]): '' ?>"/>
+    <?php echo !empty($aError["contrasena"]) ? "<span style='color:red;'>" . $aError['contrasena'] . "</span>": '' ?>
+    <br/>
+    <input type="submit" name="login" id="login" value="Log in"/>
+    <input type="submit" name="cancelar" id="cancelar" value="Cancelar"/>
+    
+    <?php echo !$usuarioEncontrado ? "<br><span style='color:red;'>Usuario no encontrado, nombre de usuario o contrasena incorrecta</span>": '' ?>
 </form>
 
