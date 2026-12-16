@@ -6,11 +6,15 @@
     <meta name="description" content="Indice general de la asignatura">
     <meta name="author" content="Álvaro Calderón Pérez">
     <title>Login/Logoff Álvaro Calderón Pérez</title>
+     <link rel="stylesheet" href="./webroot/css/estilos.css">
     <?php if ($_SESSION['paginaEnCurso'] === 'login'): ?>
         <link rel="stylesheet" href="./webroot/css/estilosLog.css">
     <?php endif; ?>
-        <?php if ($_SESSION['paginaEnCurso'] === 'inicioPrivado'): ?>
+    <?php if ($_SESSION['paginaEnCurso'] === 'inicioPrivado'): ?>
         <link rel="stylesheet" href="./webroot/css/estilosPriv.css">
+    <?php endif; ?>
+    <?php if ($_SESSION['paginaEnCurso'] === 'detalle'): ?>
+        <link rel="stylesheet" href="./webroot/css/estilosDet.css">
     <?php endif; ?>
 </head>
 <body>
