@@ -1,23 +1,19 @@
 <?php
-require_once './core/231018libreriaValidacion.php';
-require_once './model/DBPDO.php';
-require_once './model/Usuario.php';
-require_once './model/UsuarioPDO.php';
-
+/*
+ * @author: Álvaro Calderón Pérez
+ * @since: 11/11/2026
+ * Configuración de rutas de controladores y vistas.
+ */
 $aControladores = [
     'inicioPublico' => 'controller/cInicioPublico.php',
     'login'         => 'controller/cLogin.php',
-    'registro'      => 'controller/cRegistro.php',
-    'inicioPrivado' => 'controller/cInicioPrivado.php',
-    'error'         => 'controller/cError.php'
+    'inicioPrivado' => 'controller/cInicioPrivado.php'
 ];
 
 $aVistas = [
     'layout'        => 'view/Layout.php',
     'inicioPublico' => 'view/vInicioPublico.php',
     'login'         => 'view/vLogin.php',
-    'registro'      => 'view/vRegistro.php',
-    'inicioPrivado' => 'view/vInicioPrivado.php',
-    'error'         => 'view/vError.php'
+    'inicioPrivado' => 'view/vInicioPrivado.php'
 ];
 

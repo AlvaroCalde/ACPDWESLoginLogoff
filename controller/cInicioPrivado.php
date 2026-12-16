@@ -2,7 +2,7 @@
 /*
  * @author: Álvaro Calderón Pérez
  * @since: 18/11/2026
- * Controlador de la página inicioPrivado.
+ * Controlador de la página inicioPrivado (sin modelo).
  */
 
 if (!isset($_SESSION['usuarioACPDWESLoginLogoff'])) {
@@ -32,21 +32,20 @@ if (isset($_REQUEST['editar'])) {
     exit;
 }
 
-$oUsuario = $_SESSION['usuarioACPDWESLoginLogoff'];
+$usuario = $_SESSION['usuarioACPDWESLoginLogoff'];
 
-$descUsuario = $oUsuario->getDescUsuario();
-$numConexiones = $oUsuario->getNumAccesos();
+$descUsuario = $usuario['T01_DescUsuario'];
+$numConexiones = $usuario['T01_NumConexiones'];
 
 $fechaUltimaConexion = null;
-if (!empty($oUsuario->getFechaHoraUltimaConexionAnterior())) {
-    $oFechaUltimaConexion = new DateTime($oUsuario->getFechaHoraUltimaConexionAnterior());
+if (!empty($usuario['T01_FechaHoraUltimaConexion'])) {
+    $oFechaUltimaConexion = new DateTime($usuario['T01_FechaHoraUltimaConexion']);
     $fechaUltimaConexion = $oFechaUltimaConexion->format('d/m/Y H:i:s');
 }
 
 $aIdiomas = ['ES', 'EN', 'PT'];
 $idioma = (isset($_COOKIE['idioma']) && in_array($_COOKIE['idioma'], $aIdiomas)) ? $_COOKIE['idioma'] : 'ES';
 
-// Textos traducidos
 $aTextos = [
     'ES' => [
         'bienvenida' => 'Bienvenido al Acceso privado, ',

@@ -6,8 +6,6 @@
     <meta name="description" content="Indice general de la asignatura">
     <meta name="author" content="Álvaro Calderón Pérez">
     <title>Login/Logoff Álvaro Calderón Pérez</title>
-    <link rel="stylesheet" href="./webroot/css/estilos.css">
-    <!<!-- si la página en la que estoy es el login aplico unos estilos en específico -->
     <?php if ($_SESSION['paginaEnCurso'] === 'login'): ?>
         <link rel="stylesheet" href="./webroot/css/estilosLog.css">
     <?php endif; ?>
@@ -17,11 +15,21 @@
 </head>
 <body>
     <nav>
-        <img src="./webroot/images/logo.png" alt="logo">                                                                                          
-        <h2><?php echo ($_SESSION['paginaEnCurso'] === 'inicioPublico') ? 'Inicio público' : ucfirst($_SESSION['paginaEnCurso']);//convierte en mayúscula la primera letra del texto guardado en la variable?></h2>
-        
+        <img src="./webroot/images/logo.png" alt="logo">
+        <h2>
+            <?php
+                if ($_SESSION['paginaEnCurso'] === 'inicioPublico') {
+                    echo 'Inicio público';
+                } elseif ($_SESSION['paginaEnCurso'] === 'inicioPrivado') {
+                    echo 'Inicio Privado';
+                } else {
+                    echo ucfirst($_SESSION['paginaEnCurso']);
+                }
+            ?>
+        </h2>
+
         <?php if ($_SESSION['paginaEnCurso'] === 'inicioPublico'): ?>
-            <form class="lenguaje" action="indexLoginLogoff.php" method="post">
+            <form class="lenguaje" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
                 <button type="submit" name="lenguaje" value="ES" title="Español" class="bandera <?php echo ($idiomaActual == 'ES') ? 'bandera--activa' : ''; ?>">
                     <img src="./webroot/images/ES.png" alt="Español">
                 </button>
@@ -43,7 +51,7 @@
 
     <footer>
         <div>
-            <a href="https://github.com/AlvaroCalde/ACPDWESLoginLogoff/tree/developerACP" target="_blank">
+            <a href="https://github.com/AlvaroCalde/ACPDWESLoginLogoff" target="_blank">
                 <img src="./webroot/images/github.png" alt="enlace a github">
             </a>
             <a href="/">Álvaro Calderón Pérez</a>
