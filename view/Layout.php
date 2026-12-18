@@ -5,30 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Indice general de la asignatura">
     <meta name="author" content="Álvaro Calderón Pérez">
-    <title>Login/Logoff Álvaro Calderón Pérez</title>
-     <link rel="stylesheet" href="./webroot/css/estilos.css">
-    <?php if ($_SESSION['paginaEnCurso'] === 'login'): ?>
-        <link rel="stylesheet" href="./webroot/css/estilosLog.css">
+    <title><?php echo $aTitulos[$_SESSION['paginaEnCurso']] ?? 'Login/Logoff'; ?></title>
+    <link rel="stylesheet" href="./webroot/css/estilos.css">
+    <?php if (isset($aEstilos[$_SESSION['paginaEnCurso']])): ?>
+        <link rel="stylesheet" href="./<?php echo $aEstilos[$_SESSION['paginaEnCurso']]; ?>">
     <?php endif; ?>
-    <?php if ($_SESSION['paginaEnCurso'] === 'inicioPrivado'): ?>
-        <link rel="stylesheet" href="./webroot/css/estilosPriv.css">
-    <?php endif; ?>
-    <?php if ($_SESSION['paginaEnCurso'] === 'detalle'): ?>
-        <link rel="stylesheet" href="./webroot/css/estilosDet.css">
-    <?php endif; ?>
+        
 </head>
 <body>
     <nav>
         <img src="./webroot/images/logo.png" alt="logo">
         <h2>
             <?php
-                if ($_SESSION['paginaEnCurso'] === 'inicioPublico') {
-                    echo 'Inicio público';
-                } elseif ($_SESSION['paginaEnCurso'] === 'inicioPrivado') {
-                    echo 'Inicio Privado';
-                } else {
-                    echo ucfirst($_SESSION['paginaEnCurso']);
-                }
+                echo match ($_SESSION['paginaEnCurso']) {
+                    'inicioPublico'   => 'Inicio público',
+                    'inicioPrivado'   => 'Inicio Privado',
+                    'detalle'         => 'Detalles',
+                    'editarPerfil'    => 'Editar Perfil',
+                    'cambiarPassword' => 'Cambiar Contraseña',
+                    'borrarCuenta'    => 'Borrar Cuenta',
+                    default           => ucfirst($_SESSION['paginaEnCurso'])
+                };
             ?>
         </h2>
 
@@ -55,7 +52,7 @@
 
     <footer>
         <div>
-            <a href="https://github.com/AlvaroCalde/ACPDWESLoginLogoff" target="_blank">
+            <a href="https://github.com/AlvaroCalde/ACPDWESLoginLogoff/tree/developerACP" target="_blank">
                 <img src="./webroot/images/github.png" alt="enlace a github">
             </a>
             <a href="/">Álvaro Calderón Pérez</a>

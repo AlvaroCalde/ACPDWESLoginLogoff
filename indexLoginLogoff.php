@@ -8,7 +8,7 @@ require_once './config/configApp.php';
 
 session_start();
 
-if (!isset($_SESSION['paginaEnCurso']) || !isset($aControladores[$_SESSION['paginaEnCurso']])) {
+if (!isset($_SESSION['paginaEnCurso'])) {
     $_SESSION['paginaEnCurso'] = 'inicioPublico';
 }
 
