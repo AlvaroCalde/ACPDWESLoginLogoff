@@ -34,12 +34,12 @@ if (isset($_REQUEST['editar'])) {
 
 $usuario = $_SESSION['usuarioACPDWESLoginLogoff'];
 
-$descUsuario = $usuario['T01_DescUsuario'];
-$numConexiones = $usuario['T01_NumConexiones'];
+$descUsuario = $usuario['Descripcion'];
+$numConexiones = $usuario['NumConexiones'];
 
 $fechaUltimaConexion = null;
-if (!empty($usuario['T01_FechaHoraUltimaConexion'])) {
-    $oFechaUltimaConexion = new DateTime($usuario['T01_FechaHoraUltimaConexion']);
+if (!empty($usuario['FechaHoraUltimaConexion'])) {
+    $oFechaUltimaConexion = new DateTime($usuario['FechaHoraUltimaConexion']);
     $fechaUltimaConexion = $oFechaUltimaConexion->format('d/m/Y H:i:s');
 }
 

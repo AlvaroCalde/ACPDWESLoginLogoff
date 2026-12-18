@@ -28,10 +28,11 @@ if (isset($_REQUEST['login'])) {
 
     if ($aError['usuario'] === null && $aError['contrasena'] === null) {
         $_SESSION['usuarioACPDWESLoginLogoff'] = [
-            'T01_CodUsuario'              => trim($_REQUEST['usuario']),
-            'T01_DescUsuario'             => trim($_REQUEST['usuario']),
-            'T01_NumConexiones'           => 1,
-            'T01_FechaHoraUltimaConexion' => date('Y-m-d H:i:s')
+            'Codigo'                  => trim($_REQUEST['usuario']),
+            'Descripcion'             => trim($_REQUEST['usuario']),
+            'NumConexiones'           => 1,
+            'FechaHoraUltimaConexion' => date('Y-m-d H:i:s'),
+            'Perfil'                  => 'usuario'
         ];
         $_SESSION['paginaAnterior'] = $_SESSION['paginaEnCurso'];
         $_SESSION['paginaEnCurso'] = 'inicioPrivado';
